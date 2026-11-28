@@ -36,17 +36,36 @@ object Ic {
     const val ARROW_RIGHT = "M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"
 }
 
+
 /** Icone vetorial desenhado direto no Canvas (mesmos paths Material do desktop). */
-class IconView(c: Context, d: String, var tint: Int, private val iconDp: Int = 24) : View(c) {
+class IconView(
+    c: Context,
+    d: String,
+    tint: Int,
+    private val iconDp: Int = 24
+) : View(c) {
+
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var iconTint: Int = tint
     private var path: Path = PathParser.createPathFromPathData(d)
 
-    fun setIcon(d: String) { path = PathParser.createPathFromPathData(d); invalidate() }
-    fun setTint(c: Int) { tint = c; invalidate() }
+    fun setIcon(d: String) {
+        path = PathParser.createPathFromPathData(d)
+        invalidate()
+    }
+
+    fun setTint(c: Int) {
+        iconTint = c
+        invalidate()
+    }
 
     override fun onDraw(cv: Canvas) {
-        paint.color = tint
+        super.onDraw(cv)
+
+        paint.color = iconTint
+
         val size = dp(iconDp).toFloat()
+
         cv.save()
         cv.translate((width - size) / 2f, (height - size) / 2f)
         cv.scale(size / 24f, size / 24f)
