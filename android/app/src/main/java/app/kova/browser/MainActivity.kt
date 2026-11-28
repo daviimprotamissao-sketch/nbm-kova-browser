@@ -273,11 +273,11 @@ class MainActivity : Activity() {
         tabCount.text = tabs.size.toString()
         bar.setBackgroundColor(if (t.incognito) ColorUtils.blendARGB(pal.frame, pal.accent, 0.22f) else pal.frame)
         omni.hint = if (t.incognito) "Pesquisa anônima" else "Pesquise ou digite o endereço"
-        setProgress(if (t.isHome) 0 else if (t.loading) t.progress else 100)
+        updateLoadingProgress(if (t.isHome) 0 else if (t.loading) t.progress else 100)
         if (t.incognito) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
 
-    private fun setProgress(p: Int) {
+    private fun updateLoadingProgress(p: Int) {
         if (p in 1..99) {
             progress.animate().cancel(); progress.alpha = 1f; progress.visibility = View.VISIBLE
             progress.animate().scaleX(p / 100f).setDuration(180).start()
