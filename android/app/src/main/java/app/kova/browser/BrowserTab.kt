@@ -147,17 +147,17 @@ class BrowserTab(val act: MainActivity, val incognito: Boolean) {
 
         override fun onPageStarted(v: WebView, u: String, icon: Bitmap?) {
             url = u; loading = true; favicon = null; isHome = false
-            act.onTabChanged(this)
+            act.onTabChanged(this@BrowserTab)
         }
 
         override fun onPageFinished(v: WebView, u: String) {
             url = u; loading = false
             if (!incognito) store.addHistory(u, v.title ?: "")
             inject(v, u)
-            act.onTabChanged(this)
+            act.onTabChanged(this@BrowserTab)
         }
 
-        override fun doUpdateVisitedHistory(v: WebView, u: String, isReload: Boolean) { url = u; act.onTabChanged(this) }
+        override fun doUpdateVisitedHistory(v: WebView, u: String, isReload: Boolean) { url = u; act.onTabChanged(this@BrowserTab) }
 
         override fun onReceivedError(v: WebView, r: WebResourceRequest, e: WebResourceError) {
             if (!r.isForMainFrame) return
