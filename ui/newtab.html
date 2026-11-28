@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Nova aba</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:">
+<link rel="stylesheet" href="theme.css">
+<style>
+body{margin:0;min-height:100vh;background:#000;color:#ece9f5;overflow:hidden;font:15px system-ui,'Segoe UI',sans-serif;display:flex;justify-content:center}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.5;pointer-events:none}
+.o1{width:480px;height:480px;left:8%;top:10%;background:radial-gradient(circle,var(--accent),transparent 70%);animation:float1 14s ease-in-out infinite}
+.o2{width:560px;height:560px;right:4%;bottom:-6%;background:radial-gradient(circle,#4b1fa8,transparent 70%);animation:float2 18s ease-in-out infinite}
+main{position:relative;width:min(640px,92vw);display:flex;flex-direction:column;align-items:center;padding-top:5vh}
+#logo{width:min(380px,60vw);mix-blend-mode:screen;animation:fadeUp .8s both,breathe 5s ease-in-out .8s infinite}
+form{width:100%;animation:fadeUp .6s .15s both}
+#q{width:100%;height:50px;border-radius:25px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);backdrop-filter:blur(14px);color:#fff;padding:0 24px;font:inherit;outline:none;transition:.2s}
+#q:focus{border-color:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent);background:rgba(255,255,255,.1)}
+#q::placeholder{color:#a59cc2}
+#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;margin-top:34px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#d9d3ea;font-size:12.5px;animation:fadeUp .5s both;transition:transform .18s}
+.tile:hover{transform:translateY(-4px) scale(1.04)}
+.tile i{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);overflow:hidden}
+.tile i img{width:30px;height:30px}
+.tile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stat{margin-top:30px;color:#8f86ad;font-size:13px;animation:fadeUp .6s .5s both}
+</style></head>
+<body><div class="orb o1"></div><div class="orb o2"></div>
+<main><img id="logo" src="logo.png" alt="Kova">
+<form id="f"><input id="q" type="text" autofocus autocomplete="off" placeholder="Pesquise com privacidade ou digite um endereço"></form>
+<div id="tiles"></div><p id="stat"></p></main>
+<script src="icons.js"></script><script src="theme.js"></script><script src="newtab.js"></script></body></html>

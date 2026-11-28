@@ -1,0 +1,62 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:">
+<link rel="stylesheet" href="theme.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:var(--frame);color:var(--text);font:13px system-ui,'Segoe UI',sans-serif;user-select:none}
+:root[data-incog=on]{--frame:#1b1626;--surface:#2a2238;--omni:#382d4c;--text:#f1ecfa;--muted:#b4a9cc;--hover:rgba(255,255,255,.1);--border:#463a60}
+#tabs{display:flex;align-items:flex-end;height:40px;padding:6px 8px 0;gap:2px}
+#tablist{display:flex;align-items:flex-end;gap:2px;min-width:0;overflow:hidden}
+.tab{position:relative;display:flex;align-items:center;gap:8px;width:210px;min-width:44px;height:34px;padding:0 8px 0 12px;border-radius:10px 10px 0 0;color:var(--muted);flex:0 1 210px;transition:background .15s,color .15s,flex-basis .2s}
+.tab.enter{animation:pop .22s both}
+.tab.active{background:var(--surface);color:var(--text)}
+.tab:not(.active):hover{background:var(--hover)}
+.tab.active:before,.tab.active:after{content:'';position:absolute;bottom:0;width:10px;height:10px;background:radial-gradient(circle at var(--cx) 0,transparent 10px,var(--surface) 10.5px)}
+.tab.active:before{left:-10px;--cx:0}.tab.active:after{right:-10px;--cx:100%}
+.tab.grouped{box-shadow:inset 0 -3px 0 var(--g)}
+.tab.pinned{width:40px;flex:0 0 40px;padding:0 10px}.tab.pinned span,.tab.pinned b{display:none}
+.tab span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab b{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;opacity:.7;flex:none}
+.tab b:hover{background:var(--border);opacity:1}
+.fav{width:16px;height:16px;flex:none;border-radius:3px;object-fit:contain}
+.spin{width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;flex:none}
+.gchip{height:22px;margin:0 2px 5px;padding:0 9px;border-radius:7px;color:#fff;font-size:12px;line-height:22px;cursor:pointer;animation:pop .2s both}
+.ib{background:none;border:0;color:var(--text);min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;transition:background .15s,transform .1s;position:relative}
+.ib:hover{background:var(--hover)}.ib:active{transform:scale(.88)}.ib:disabled{opacity:.3;pointer-events:none}
+#newtab{margin:0 0 3px 4px;height:28px;min-width:28px}
+#toolbar{position:relative;display:flex;align-items:center;gap:2px;height:46px;padding:0 8px;background:var(--surface)}
+#progress{position:absolute;left:0;right:0;bottom:0;height:2px;overflow:hidden;opacity:0;transition:opacity .2s}
+#progress.on{opacity:1}#progress i{position:absolute;top:0;height:100%;background:var(--accent);animation:bar 1.1s ease-in-out infinite}
+#omniwrap{flex:1;display:flex;align-items:center;height:34px;margin:0 6px;padding:0 4px 0 10px;border-radius:17px;background:var(--omni);border:2px solid transparent;transition:border-color .15s,box-shadow .15s}
+#omniwrap:focus-within{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 4px var(--hover)}
+#lead{color:var(--muted);margin-right:6px;display:grid;place-items:center}
+#omni{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;user-select:text;font-size:14px;font-family:inherit;color:var(--text)}
+#shield{display:flex;align-items:center;gap:4px;padding:0 10px;height:30px;border:0;background:none;color:var(--accent);border-radius:15px;font-size:12px;font-weight:600}
+#shield:hover{background:var(--hover)}
+#acct{width:28px;height:28px;border-radius:50%;border:0;color:#fff;font-weight:600;font-size:12px;margin:0 2px}
+#incog{display:none;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:var(--hover);margin:0 4px;font-size:12px}
+:root[data-incog=on] #incog{display:flex}
+#sugg{position:fixed;left:0;right:0;top:86px;bottom:0;display:none;background-size:cover;background-position:top}
+#sugg.on{display:block}
+#sugg:before{content:'';position:absolute;inset:0;background:rgba(10,6,20,.55);backdrop-filter:blur(3px)}
+#suggbox{position:relative;margin:8px auto 0;width:min(760px,92vw);background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;animation:pop .16s both}
+.sg{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer}
+.sg.sel,.sg:hover{background:var(--hover)}
+.sg .ic{color:var(--muted);flex:none}.sg .u{color:var(--accent);font-size:12px;margin-left:auto;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sg .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style></head>
+<body>
+<div id="tabs"><div id="tablist"></div><button id="newtab" class="ib" title="Nova aba (Ctrl+T)"></button></div>
+<div id="toolbar">
+  <button id="back" class="ib" title="Voltar (Alt+←)"></button><button id="fwd" class="ib" title="Avançar (Alt+→)"></button>
+  <button id="reload" class="ib" title="Recarregar (Ctrl+R)"></button><button id="home" class="ib" title="Início"></button>
+  <div id="omniwrap"><span id="lead"></span><input id="omni" spellcheck="false" autocomplete="off"><button id="star" class="ib" title="Favoritar (Ctrl+D)"></button></div>
+  <div id="incog"></div>
+  <button id="shield" title="Rastreadores bloqueados nesta janela"></button>
+  <button id="ext" class="ib" title="Extensões"></button>
+  <button id="acct" title="Conta"></button>
+  <button id="menu" class="ib" title="Menu do Kova"></button>
+  <div id="progress"><i></i></div>
+</div>
+<div id="sugg"><div id="suggbox"></div></div>
+<script src="icons.js"></script><script src="theme.js"></script><script src="chrome.js"></script>
+</body></html>

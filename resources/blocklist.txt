@@ -1,0 +1,16 @@
+# Lista inicial (a lista completa e baixada em runtime)
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+google-analytics.com
+googletagmanager.com
+adservice.google.com
+facebook.net
+connect.facebook.net
+adnxs.com
+taboola.com
+outbrain.com
+criteo.com
+scorecardresearch.com
+hotjar.com
+amazon-adsystem.com

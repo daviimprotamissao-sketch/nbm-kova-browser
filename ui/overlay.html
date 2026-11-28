@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:">
+<link rel="stylesheet" href="theme.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;color:var(--text);font:13.5px system-ui,'Segoe UI',sans-serif;user-select:none}
+#scrim{position:fixed;inset:0;display:none}
+#scrim.on{display:block}
+#panel{position:absolute;top:50px;right:10px;width:300px;max-height:calc(100vh - 70px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:6px;transform-origin:top right;animation:pop .18s cubic-bezier(.2,.9,.3,1.2) both}
+#panel.acc{right:48px}#panel.ext{right:90px}
+.it{display:flex;align-items:center;gap:12px;height:38px;padding:0 12px;border-radius:10px;cursor:pointer;transition:background .12s}
+.it:hover{background:var(--hover)}
+.it .k{margin-left:auto;color:var(--muted);font-size:12px}
+.it svg{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:6px 4px}
+.zoom{display:flex;align-items:center;gap:6px;padding:4px 12px}.zoom .l{flex:1}
+.zoom button{background:var(--hover);border:0;border-radius:8px;width:30px;height:28px}
+.hd{padding:10px 12px 4px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:12px;flex:none}
+.cur{margin-left:auto;color:var(--accent);font-size:12px}
+.empty{padding:14px 12px;color:var(--muted)}
+</style></head>
+<body><div id="scrim"><div id="panel"></div></div>
+<script src="icons.js"></script><script src="theme.js"></script><script src="overlay.js"></script></body></html>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Configurações</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<link rel="stylesheet" href="theme.css">
+<style>
+.wrap{display:flex;max-width:1040px;margin:0 auto;min-height:100vh}
+nav{width:240px;padding:28px 12px;flex:none;position:sticky;top:0;height:100vh}
+nav h1{font-size:22px;padding:0 14px 18px}
+nav a{display:flex;align-items:center;gap:12px;height:42px;padding:0 14px;border-radius:21px;color:var(--text);text-decoration:none;cursor:pointer;transition:background .15s}
+nav a:hover{background:var(--hover)}nav a.on{background:var(--accent);color:#fff}
+main{flex:1;padding:32px 24px 60px;min-width:0}
+section{display:none}section.on{display:block}
+section h2{font-size:22px;margin-bottom:18px;animation:fadeUp .3s both}
+h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:26px 0 8px}
+.sw-colors{display:flex;gap:10px}.sw-colors button{width:30px;height:30px;border-radius:50%;border:3px solid transparent;transition:transform .15s}
+.sw-colors button.on{border-color:var(--text);transform:scale(1.12)}
+.acc{display:flex;align-items:center;gap:14px}.grow{flex:1}
+table{width:100%;border-collapse:collapse}td{padding:11px 18px;border-bottom:1px solid var(--border)}tr:last-child td{border:0}
+.ok{color:#2e9e5b;font-weight:600}.no{color:var(--danger);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px}
+</style></head>
+<body class="page"><div class="wrap">
+<nav id="nav"><h1>Configurações</h1></nav>
+<main>
+<section id="accounts"><h2>Contas</h2><div class="card" id="acclist"></div>
+  <h3>Nova conta</h3><div class="card"><div class="row"><input id="accname" class="input" placeholder="Nome da conta"><div class="sw-colors" id="acccolors"></div><button id="accadd" class="btn">Adicionar</button></div></div>
+  <h3>Mover dados entre dispositivos</h3><div class="card"><div class="row"><div><div class="t">Exportar / importar perfil</div><div class="s">Favoritos e preferências em um arquivo .json — o mesmo formato do Kova para Android.</div></div><div style="display:flex;gap:8px"><button id="pexp" class="btn ghost">Exportar</button><button id="pimp" class="btn ghost">Importar</button></div></div></div>
+  <p class="muted" style="margin-top:12px">Cada conta tem cookies, histórico, favoritos e extensões separados.</p></section>
+<section id="appearance"><h2>Aparência</h2><div class="card">
+  <div class="row"><div class="t">Tema</div><select id="theme" class="input"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option><option value="amoled">AMOLED (preto)</option></select></div>
+  <div class="row"><div class="t">Cor de destaque</div><div class="sw-colors" id="accent"></div></div>
+  <div class="row"><div class="t">Mecanismo de busca</div><select id="searchEngine" class="input"><option value="duckduckgo">DuckDuckGo</option><option value="brave">Brave Search</option><option value="startpage">Startpage</option><option value="google">Google</option><option value="bing">Bing</option></select></div>
+  <div class="row"><div><div class="t">Animações</div><div class="s">Transições suaves na interface.</div></div><label class="sw"><input type="checkbox" id="animations"><i></i></label></div>
+</div></section>
+<section id="privacy"><h2>Privacidade e segurança</h2><div class="card">
+  <div class="row"><div><div class="t">Bloqueador de anúncios e rastreadores</div><div class="s">Ligado por padrão. Usa a lista StevenBlack + filtros visuais.</div></div><label class="sw"><input type="checkbox" id="blockAds"><i></i></label></div>
+  <div class="row"><div><div class="t">Bloquear cookies de terceiros</div></div><label class="sw"><input type="checkbox" id="blockThirdPartyCookies"><i></i></label></div>
+  <div class="row"><div><div class="t">Enviar "Não rastrear" e Global Privacy Control</div></div><label class="sw"><input type="checkbox" id="sendDNT"><i></i></label></div>
+</div>
+<h3>Dados de navegação</h3><div class="card"><div class="acts"><button class="btn ghost" id="clrHist">Limpar histórico</button><button class="btn ghost" id="clrCookies">Limpar cookies e dados de sites</button><button class="btn ghost" id="clrCache">Limpar cache</button><button class="btn ghost" id="expCookies">Exportar cookies.txt</button></div></div>
+<h3>Cookies por site</h3><div class="card" id="cookies"></div></section>
+<section id="extensions"><h2>Extensões</h2><div class="card" id="extlist"></div>
+  <div class="card" style="margin-top:14px"><div class="row"><div><div class="t">Instalar extensão</div><div class="s">Escolha um arquivo .crx, .zip ou uma pasta de extensão descompactada.</div></div><button id="extadd" class="btn">Instalar…</button></div></div>
+  <p class="muted" style="margin-top:12px">O Kova usa o suporte a extensões do Electron: scripts de conteúdo e a maior parte das APIs de armazenamento funcionam; popups da barra de ferramentas e a Chrome Web Store não são suportados.</p></section>
+<section id="codecs"><h2>Vídeo e codecs</h2><div class="card"><table id="codectbl"></table></div>
+  <p class="muted" style="margin-top:12px">H.264, AAC, MP3, VP8/VP9 e AV1 vêm no Kova. H.265 (HEVC) e a decodificação por hardware estão ativados, mas dependem da sua placa de vídeo e driver.</p></section>
+<section id="about"><h2>Sobre o Kova</h2><div class="card"><div class="row"><div id="aboutinfo"></div></div></div></section>
+</main></div>
+<script src="icons.js"></script><script src="theme.js"></script><script src="settings.js"></script></body></html>
